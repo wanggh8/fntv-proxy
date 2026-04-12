@@ -187,10 +187,10 @@ func extractItemID(path string) string {
 // isStreamRequest 检查是否是视频流请求
 func isStreamRequest(r *http.Request) bool {
 	path := strings.ToLower(r.URL.Path)
-	//isInfuse := strings.HasPrefix(r.Header.Get("User-Agent"), "Infuse")
-	//if isInfuse && strings.Contains(path, "/stream") {
-	//	return true
-	//}
+	isInfuse := strings.HasPrefix(r.Header.Get("User-Agent"), "Infuse")
+	if isInfuse && strings.Contains(path, "/stream") {
+		return true
+	}
 	return strings.Contains(path, "/stream.") ||
 		strings.Contains(path, "/master.m3u8")
 }
